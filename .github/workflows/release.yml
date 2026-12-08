@@ -19,7 +19,8 @@ jobs:
         with:
           node-version: 22.x
           cache: npm
-      - run: npm ci
+      # No lifecycle scripts of dependencies: this job holds write, OIDC and attestation tokens.
+      - run: npm ci --ignore-scripts
       # Fails when the tag differs from manifest.json, or vault-graph-mcp is still a local path.
       - run: npm run release:check
       - run: npm run check
