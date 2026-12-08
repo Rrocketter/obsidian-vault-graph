@@ -3,7 +3,7 @@ import { EndpointHost, LOOPBACK } from './server/host';
 import type { HostConfig } from './server/host';
 import { createEndpoint, snippetProvider } from './server/engine';
 import type { LogLevel } from './server/engine';
-import { loadOrCreateToken, regenerateToken, secretIdForVault } from './server/token';
+import { loadOrCreateToken, pickSecretStore, regenerateToken, secretIdForVault } from './server/token';
 import { DEFAULT_SETTINGS, loadSettings } from './settings/settings';
 import type { VaultGraphSettings } from './settings/settings';
 import { VaultGraphSettingTab } from './settings/settings-tab';
@@ -69,7 +69,7 @@ export default class VaultGraphPlugin extends Plugin {
 		if (this.token !== null) return this.token;
 		const path = this.vaultPath();
 		if (path === null) return null;
-		this.token = loadOrCreateToken(this.app.secretStorage, secretIdForVault(path));
+		this.token = loadOrCreateToken(pickSecretStore(this.app), secretIdForVault(path));
 		return this.token;
 	}
 
@@ -77,7 +77,7 @@ export default class VaultGraphPlugin extends Plugin {
 	async regenerateAccessToken(): Promise<void> {
 		const path = this.vaultPath();
 		if (path === null) return;
-		this.token = regenerateToken(this.app.secretStorage, secretIdForVault(path));
+		this.token = regenerateToken(pickSecretStore(this.app), secretIdForVault(path));
 		await this.restart();
 	}
 

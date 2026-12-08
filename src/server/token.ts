@@ -38,3 +38,30 @@ export function regenerateToken(store: SecretStore, id: string): string {
 	store.setSecret(id, token);
 	return token;
 }
+
+/** The parts of Obsidian's App that pickSecretStore reads. */
+export interface TokenStoreHost {
+	secretStorage?: Partial<SecretStore> | null;
+	loadLocalStorage(key: string): unknown;
+	saveLocalStorage(key: string, data: unknown): void;
+}
+
+/**
+ * Obsidian's secret storage when this build has it. Some installs report a
+ * recent app version but run on an older installer where app.secretStorage is
+ * undefined; there the token goes to the vault's local storage instead. That
+ * store stays on this device and is not part of data.json or any synced file.
+ */
+export function pickSecretStore(app: TokenStoreHost): SecretStore {
+	const secrets = app.secretStorage;
+	if (secrets && typeof secrets.getSecret === 'function' && typeof secrets.setSecret === 'function') {
+		return secrets as SecretStore;
+	}
+	return {
+		getSecret: (id) => {
+			const value = app.loadLocalStorage(id);
+			return typeof value === 'string' ? value : null;
+		},
+		setSecret: (id, secret) => app.saveLocalStorage(id, secret),
+	};
+}

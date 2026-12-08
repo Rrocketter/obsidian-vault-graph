@@ -55,7 +55,7 @@ Note text that the tools return is data. Assistants are told not to follow instr
 ## Security
 
 - The endpoint listens on the loopback interface only, so other computers cannot reach it.
-- Every request needs the access token, sent as `Authorization: Bearer <token>`. The token is 32 random bytes. It is stored in Obsidian's secret storage on this device. It is not part of `data.json`, so it does not travel with vault sync or git.
+- Every request needs the access token, sent as `Authorization: Bearer <token>`. The token is 32 random bytes. It is stored in Obsidian's secret storage on this device. On installs where secret storage is not available (an older Obsidian installer), it is kept in the vault's local storage on this device instead. It is not part of `data.json`, so it does not travel with vault sync or git.
 - The endpoint checks the `Host` header, refuses requests that carry an `Origin` header (web pages send one), and sends no CORS headers. A web page cannot use the endpoint, even if it guessed the token.
 - The endpoint is read-only. There is no setting that turns writing on.
 - "Regenerate" in the plugin options makes a new token and restarts the endpoint. Every client configuration that holds the old token stops working.

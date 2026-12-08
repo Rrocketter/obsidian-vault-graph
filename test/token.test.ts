@@ -4,6 +4,7 @@ import {
 	generateToken,
 	isValidToken,
 	loadOrCreateToken,
+	pickSecretStore,
 	regenerateToken,
 	secretIdForVault,
 } from '../src/server/token';
@@ -75,4 +76,22 @@ test('regenerate stores a different token', () => {
 
 test('settings have no field that could hold the token', () => {
 	assert.equal(JSON.stringify(DEFAULT_SETTINGS).toLowerCase().includes('token'), false);
+});
+
+test('pickSecretStore uses secret storage when the app has it', () => {
+	const saved = new Map<string, string>();
+	const secretStorage = { getSecret: (id: string) => saved.get(id) ?? null, setSecret: (id: string, v: string) => void saved.set(id, v) };
+	const local = new Map<string, unknown>();
+	const store = pickSecretStore({ secretStorage, loadLocalStorage: (k) => local.get(k) ?? null, saveLocalStorage: (k, v) => void local.set(k, v) });
+	const token = loadOrCreateToken(store, 'id-1');
+	assert.equal(saved.get('id-1'), token);
+	assert.equal(local.size, 0);
+});
+
+test('pickSecretStore falls back to vault local storage when secretStorage is undefined', () => {
+	const local = new Map<string, unknown>();
+	const host = { secretStorage: undefined, loadLocalStorage: (k: string) => local.get(k) ?? null, saveLocalStorage: (k: string, v: unknown) => void local.set(k, v) };
+	const first = loadOrCreateToken(pickSecretStore(host), 'id-2');
+	assert.equal(local.get('id-2'), first);
+	assert.equal(loadOrCreateToken(pickSecretStore(host), 'id-2'), first);
 });
