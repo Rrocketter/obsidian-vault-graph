@@ -1,0 +1,50 @@
+.vgm-status-line {
+	font-weight: var(--font-semibold);
+}
+
+.vgm-status-detail {
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+.vgm-status-error {
+	color: var(--text-error);
+}
+
+.vgm-status-ok {
+	color: var(--text-success);
+}
+
+.vgm-token-input {
+	width: 16em;
+	font-family: var(--font-monospace);
+}
+
+.vgm-snippet-target {
+	margin-top: var(--size-4-2);
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+.vgm-snippet-preview {
+	width: 100%;
+	min-height: 7em;
+	margin-top: var(--size-4-1);
+	font-family: var(--font-monospace);
+	font-size: var(--font-ui-smaller);
+	resize: vertical;
+}
+
+.vgm-ignore-input {
+	width: 100%;
+	min-height: 5em;
+	font-family: var(--font-monospace);
+}
+
+.vgm-status-bar-item {
+	cursor: pointer;
+}
+
+.vgm-hidden {
+	display: none;
+}

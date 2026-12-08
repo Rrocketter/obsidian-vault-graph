@@ -1,0 +1,10 @@
+{
+	"id": "vault-graph-mcp",
+	"name": "Vault Graph MCP",
+	"version": "0.1.0",
+	"minAppVersion": "1.11.4",
+	"description": "Serve your vault's link graph to AI assistants through a local, read-only MCP endpoint: backlinks, link paths, hubs, orphans and keyword search.",
+	"author": "Rahul Gupta",
+	"authorUrl": "https://github.com/Rrocketter",
+	"isDesktopOnly": true
+}

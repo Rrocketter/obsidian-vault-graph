@@ -1,0 +1,15 @@
+# dependencies
+node_modules
+
+# The compiled bundle ships as a release asset only.
+main.js
+*.map
+build
+
+# Obsidian writes this when the plugin runs from a vault
+data.json
+
+.vscode
+.idea
+*.iml
+.DS_Store
