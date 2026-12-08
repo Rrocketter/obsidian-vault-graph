@@ -2,9 +2,6 @@
 
 Vault Graph MCP lets AI assistants such as Claude Code, Cursor and Codex read the link graph of your vault. It runs a local, read-only MCP endpoint inside Obsidian, so an assistant can ask what links to a note, how two notes connect, which notes are hubs or orphans, and which notes match a search.
 
-<!-- TODO before release: take this screenshot and commit it as images/settings.png -->
-![Settings tab with the status line, port, access token and the client configuration](./images/settings.png)
-
 The graph engine is the open-source [vault-graph-mcp](https://github.com/Rrocketter/vault-graph-mcp) package. The plugin bundles it, so there is nothing else to install and no Node.js is needed.
 
 ## Quick start
@@ -63,6 +60,10 @@ Note text that the tools return is data. Assistants are told not to follow instr
 - The endpoint is read-only. There is no setting that turns writing on.
 - "Regenerate" in the plugin options makes a new token and restarts the endpoint. Every client configuration that holds the old token stops working.
 - A program that runs under your user account and can read the token can read your vault through the endpoint. It can read the same files directly, so the endpoint adds no new exposure.
+- The copied client configuration contains the token. The preview in the plugin options hides it, but the copied text, your shell history (`claude mcp add ... --header`), `~/.claude.json` and the JSON files of Cursor and VS Code keep it in plain text. Treat those files like a password, and press "Regenerate" if one leaks.
+- The first start picks a free port from 27823 to 27832 and keeps it. On a computer shared with other users, another user could take a free port in that range before Obsidian starts. The plugin then reports the port as busy. Do not paste the token into a client until the status line shows the plugin running on the port you expect.
+- The snippets for Cursor use the `url` and `headers` form. It has not been tested against Cursor. Check Cursor's documentation if the connection fails.
+- Windows and Linux have not been tested. The snippets use double quotes and `cmd /c npx` on Windows.
 
 ## Using it without Obsidian
 

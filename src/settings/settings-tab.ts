@@ -15,6 +15,7 @@ import { MAX_PORT, MIN_PORT, parseIgnoreText, parsePort } from './settings';
 
 const REFRESH_MS = 1500;
 const CONFIRM_MS = 5000;
+const TOKEN_MASK = '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022';
 
 export class VaultGraphSettingTab extends PluginSettingTab {
 	private refreshTimer: number | null = null;
@@ -104,7 +105,7 @@ export class VaultGraphSettingTab extends PluginSettingTab {
 				}),
 			);
 
-		this.refreshTimer = window.setInterval(() => this.renderStatus(), REFRESH_MS);
+		this.refreshTimer = this.plugin.registerInterval(window.setInterval(() => this.renderStatus(), REFRESH_MS));
 	}
 
 	hide(): void {
@@ -201,10 +202,15 @@ export class VaultGraphSettingTab extends PluginSettingTab {
 		});
 
 		const { snippet } = buildSnippet(snippetProvider, this.client, this.connection, context);
-		el.createDiv({ cls: 'vgm-snippet-target', text: snippet.target });
+		const hidesToken = context.token !== '' && snippet.text.includes(context.token);
+		el.createDiv({
+			cls: 'vgm-snippet-target',
+			text: hidesToken ? `${snippet.target}. The access token is hidden here and included when you copy.` : snippet.target,
+		});
 		const preview = el.createEl('textarea', { cls: 'vgm-snippet-preview' });
 		preview.readOnly = true;
-		preview.value = snippet.text;
+		// A screen share or a recording must not show the token. Copy puts the real text on the clipboard.
+		preview.value = hidesToken ? snippet.text.split(context.token).join(TOKEN_MASK) : snippet.text;
 		new Setting(el).addButton((button) =>
 			button
 				.setButtonText('Copy')
