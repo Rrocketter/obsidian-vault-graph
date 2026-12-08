@@ -25,6 +25,7 @@ export default class VaultGraphPlugin extends Plugin {
 	private token: string | null = null;
 	private statusBarEl: HTMLElement | null = null;
 	private startTimer: number | null = null;
+	private unloaded = false;
 
 	async onload(): Promise<void> {
 		this.settings = loadSettings(await this.loadData());
@@ -35,6 +36,7 @@ export default class VaultGraphPlugin extends Plugin {
 		this.register(this.host.onChange(() => this.renderStatusBar()));
 
 		this.app.workspace.onLayoutReady(() => {
+			if (this.unloaded) return;
 			this.startTimer = window.setTimeout(() => {
 				this.startTimer = null;
 				void this.applyEnabled();
@@ -43,6 +45,7 @@ export default class VaultGraphPlugin extends Plugin {
 	}
 
 	onunload(): void {
+		this.unloaded = true;
 		if (this.startTimer !== null) {
 			window.clearTimeout(this.startTimer);
 			this.startTimer = null;
@@ -116,7 +119,7 @@ export default class VaultGraphPlugin extends Plugin {
 	}
 
 	private async applyEnabled(): Promise<void> {
-		if (!this.settings.enabled) {
+		if (this.unloaded || !this.settings.enabled) {
 			await this.host.stop();
 			return;
 		}

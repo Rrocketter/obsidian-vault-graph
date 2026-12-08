@@ -36,7 +36,7 @@ export default defineConfig(
 	{
 		files: ['src/**/*.ts'],
 		rules: {
-			'obsidianmd/ui/sentence-case': ['warn', { enforceCamelCaseLower: true, brands: ['Claude Code', 'Claude Desktop', 'VS Code'] }],
+			'obsidianmd/ui/sentence-case': ['warn', { enforceCamelCaseLower: true, brands: ['Obsidian', 'Claude Code', 'Claude Desktop', 'VS Code'] }],
 		},
 	},
 );

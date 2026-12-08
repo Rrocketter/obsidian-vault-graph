@@ -122,3 +122,18 @@ test('plugin: a vault without a folder is unavailable', { skip: skipReason }, as
 	assert.equal(plugin.accessToken(), null);
 	plugin.onunload();
 });
+
+test('plugin: unloading before the layout is ready starts nothing', { skip: skipReason }, async () => {
+	const Plugin = mod!.default;
+	const app = fakeApp(`${process.cwd()}/test/fixtures/vault`);
+	let ready: (() => void) | null = null;
+	app.workspace.onLayoutReady = ((callback: () => void) => {
+		ready = callback;
+	}) as never;
+	const plugin = new Plugin(app as never, { id: 'vault-graph-mcp' } as never);
+	await plugin.onload();
+	plugin.onunload();
+	(ready as (() => void) | null)?.();
+	await new Promise((resolve) => setTimeout(resolve, 2300));
+	assert.equal(plugin.host.view().state, 'stopped');
+});
