@@ -4,13 +4,17 @@ Vault Graph MCP lets AI assistants such as Claude Code, Cursor and Codex read th
 
 The graph engine is the open-source [vault-graph-mcp](https://github.com/Rrocketter/vault-graph-mcp) package. The plugin bundles it, so there is nothing else to install and no Node.js is needed.
 
+![Claude Code uses the vault graph tools to find how two notes in a demo vault are connected](https://raw.githubusercontent.com/Rrocketter/obsidian-vault-graph/main/images/demo.gif)
+
 ## Quick start
 
-1. Install and enable Vault Graph MCP from Settings, Community plugins.
+1. Install and enable Vault Graph MCP from Settings, Community plugins. It is also on the [community directory page](https://community.obsidian.md/plugins/vault-graph-mcp).
 2. Open the plugin options. The status line shows `Running on 127.0.0.1:27823` and the number of notes and links.
 3. Under "Connect a client", pick your client and choose "Through this endpoint".
 4. Press "Copy" and paste the text where the preview says (a terminal for Claude Code, a JSON file for Cursor and VS Code).
 5. Ask your assistant a question about your notes.
+
+![The plugin options: status line, access token and the client setup command](https://raw.githubusercontent.com/Rrocketter/obsidian-vault-graph/main/images/settings.png)
 
 Obsidian has to be open while the assistant uses the endpoint. For use without Obsidian, see "Using it without Obsidian" below.
 
@@ -43,6 +47,21 @@ All tools are read-only. Their names start with `vault_`, so an assistant can te
 In version 0.1.0 search is keyword search. Semantic search needs an embedding model and is only in the standalone server for now.
 
 Note text that the tools return is data. Assistants are told not to follow instructions found inside notes.
+
+## For AI assistants
+
+If a user asks you to set this plugin up:
+
+1. The user installs and enables it inside Obsidian: Settings, Community plugins, search for "Vault Graph MCP". You cannot do this step from a terminal.
+2. The user opens the plugin options, picks the client and presses "Copy", or runs the command "Copy setup for Claude Code". For Claude Code the copied text is a `claude mcp add --transport http vault-graph ...` command, which the user runs in a terminal. For Cursor and VS Code it is JSON for the file that the preview names. The copied text holds the access token, so the user pastes it and you do not: do not ask for it in the chat, and do not print it.
+3. The endpoint is `http://127.0.0.1:<port>/mcp`. The port is 27823 by default, and the status line in the plugin options shows the one in use. Every request needs the header `Authorization: Bearer <token>`. Obsidian has to be open.
+4. The new server appears after the client restarts or starts a new session. Call `vault_overview` to check the connection.
+
+Set up the standalone server instead (`npx -y vault-graph-mcp`, see "Using it without Obsidian") when the user cannot keep Obsidian open, wants semantic search, or wants the assistant to write notes. This plugin does none of these.
+
+Once connected, start with `vault_search` when you do not know which note holds the answer, `vault_overview` when the vault is new to you, and `vault_links` for the links of a known note. All ten tools are read-only.
+
+The plugin id is `vault-graph-mcp` and its repository is `github.com/Rrocketter/obsidian-vault-graph`. The author is Rahul Gupta, `Rrocketter` on GitHub.
 
 ## Disclosures
 
